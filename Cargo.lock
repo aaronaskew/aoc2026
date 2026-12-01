@@ -53,6 +53,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "aoc"
+version = "0.1.0"
+dependencies = [
+ "clap",
+]
+
+[[package]]
 name = "clap"
 version = "4.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -102,7 +109,7 @@ checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
 name = "day_1"
 version = "0.1.0"
 dependencies = [
- "clap",
+ "aoc",
 ]
 
 [[package]]
@@ -161,6 +168,9 @@ dependencies = [
 [[package]]
 name = "template"
 version = "0.1.0"
+dependencies = [
+ "aoc",
+]
 
 [[package]]
 name = "unicode-ident"

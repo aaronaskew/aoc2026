@@ -1,8 +1,10 @@
 [workspace]
-members = ["day_*", "template"]
+members = ["aoc", "template", "day_*"]
 resolver = "3"
 
 [workspace.dependencies]
+aoc = { path = "aoc" }
+# anyhow = "1.0.105"
 clap = { version = "4.6.10", features = ["derive"] }
 # glam = "0.34"
 # itertools = "0.15"

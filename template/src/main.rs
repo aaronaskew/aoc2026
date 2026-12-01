@@ -1,23 +1,27 @@
-use clap::Parser;
-
-#[derive(Parser)]
-struct Args {
-    #[arg(short, long)]
-    example: bool,
-}
+use aoc::AOC;
 
 fn main() {
-    let args = Args::parse();
+    let aoc = AOC::new("day_");
 
-    let input = if args.example {
-        include_str!("../example.txt")
-    } else {
-        include_str!("../input.txt")
-    };
+    let input = aoc.input();
 
-    println!("{}", solution(input));
+    match aoc.part() {
+        1 => {
+            println!("{}", solution_pt1(&input));
+        }
+        2 => {
+            println!("{}", solution_pt2(&input));
+        }
+        _ => {
+            unreachable!()
+        }
+    }
 }
 
-fn solution(input: &str) -> String {
+fn solution_pt1(_input: &str) -> String {
+    todo!()
+}
+
+fn solution_pt2(_input: &str) -> String {
     todo!()
 }
