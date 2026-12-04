@@ -6,7 +6,7 @@ resolver = "3"
 aoc = { path = "aoc" }
 # anyhow = "1.0.105"
 clap = { version = "4.6.10", features = ["derive"] }
-# glam = "0.34"
+glam = "0.34"
 itertools = "0.15"
 # nom = "8"
 # rayon = "1.12"
