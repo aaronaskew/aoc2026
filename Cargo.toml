@@ -8,5 +8,5 @@ aoc = { path = "aoc" }
 clap = { version = "4.6.10", features = ["derive"] }
 glam = "0.34"
 itertools = "0.15"
-# nom = "8"
+nom = "8"
 # rayon = "1.12"
