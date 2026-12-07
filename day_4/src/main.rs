@@ -7,10 +7,10 @@ fn main() {
 
     match aoc.part() {
         1 => {
-            println!("{}", solution_pt1(&input));
+            aoc.print_solution(solution_pt1(&input));
         }
         2 => {
-            println!("{}", solution_pt2(&input));
+            aoc.print_solution(solution_pt2(&input));
         }
         _ => {
             unreachable!()
@@ -40,7 +40,7 @@ fn generate_recursive(
 ) {
     // am i done?
     if let Some(instructions) = &potential_instructions {
-        let done = instructions_valid(faulty_barcode, &instructions);
+        let done = instructions_valid(faulty_barcode, instructions);
 
         if done {
             results.push(instructions.clone());
@@ -58,11 +58,7 @@ fn generate_recursive(
         vec![faulty_barcode[pos]]
     };
 
-    let mut potential_instructions = if let Some(instructions) = potential_instructions {
-        instructions
-    } else {
-        vec![]
-    };
+    let mut potential_instructions = potential_instructions.unwrap_or_default();
 
     for instruction in choices {
         potential_instructions.push(instruction);
