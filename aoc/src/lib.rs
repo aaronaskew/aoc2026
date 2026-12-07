@@ -1,4 +1,9 @@
-use std::{fs::File, io::Read, path::PathBuf};
+use std::{
+    fs::File,
+    io::Read,
+    path::PathBuf,
+    time::{Duration, Instant},
+};
 
 use clap::Parser;
 
@@ -10,6 +15,9 @@ struct Args {
     #[arg(short, long)]
     example: bool,
 
+    #[arg(short, long)]
+    timer: bool,
+
     #[arg(short, long, value_parser = clap::value_parser!(u8).range(1..3))]
     part: u8,
 }
@@ -17,6 +25,7 @@ struct Args {
 pub struct AOC {
     input: String,
     part: u8,
+    start_time: Option<Instant>,
 }
 
 impl AOC {
@@ -42,9 +51,16 @@ impl AOC {
                 .expect("file should be readable");
         };
 
+        let start_time = if args.timer {
+            Some(Instant::now())
+        } else {
+            None
+        };
+
         Self {
             input,
             part: args.part,
+            start_time,
         }
     }
 
@@ -54,5 +70,17 @@ impl AOC {
 
     pub fn part(&self) -> u8 {
         self.part
+    }
+
+    pub fn print_solution(&self, solution: String) {
+        println!("solution: {}", solution);
+        if let Some(start_time) = self.start_time {
+            let total_time: Duration = Instant::now() - start_time;
+            println!(
+                "time: [{}s, {}μs]",
+                total_time.as_secs(),
+                total_time.subsec_micros()
+            );
+        }
     }
 }
