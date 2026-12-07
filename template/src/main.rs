@@ -7,10 +7,10 @@ fn main() {
 
     match aoc.part() {
         1 => {
-            println!("{}", solution_pt1(&input));
+            aoc.print_solution(solution_pt1(&input));
         }
         2 => {
-            println!("{}", solution_pt2(&input));
+            aoc.print_solution(solution_pt2(&input));
         }
         _ => {
             unreachable!()
