@@ -6,3 +6,4 @@ edition = "2024"
 [dependencies]
 aoc.workspace = true
 nom.workspace = true
+itertools.workspace = true
