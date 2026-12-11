@@ -1,0 +1,9 @@
+[package]
+name = "day_5"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+aoc.workspace = true
+itertools.workspace = true
+nom.workspace = true
