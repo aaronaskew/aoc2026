@@ -117,7 +117,6 @@ name = "day_2"
 version = "0.1.0"
 dependencies = [
  "aoc",
- "itertools",
 ]
 
 [[package]]
@@ -133,6 +132,15 @@ name = "day_4"
 version = "0.1.0"
 dependencies = [
  "aoc",
+ "itertools",
+]
+
+[[package]]
+name = "day_5"
+version = "0.1.0"
+dependencies = [
+ "aoc",
+ "itertools",
  "nom",
 ]
 

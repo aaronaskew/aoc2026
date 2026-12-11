@@ -1,5 +1,3 @@
-use std::collections::{BTreeSet, HashSet};
-
 use aoc::AOC;
 use itertools::Itertools;
 
@@ -120,7 +118,7 @@ fn solution_pt1(input: &str) -> String {
     num_instructions.to_string()
 }
 
-fn solution_pt2(input: &str) -> String {
+fn solution_pt2(_input: &str) -> String {
     // try BFS with optimizations
 
     todo!()

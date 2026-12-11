@@ -1,5 +1,3 @@
-use std::{collections::HashMap, hash::Hash};
-
 use aoc::AOC;
 
 fn main() {
