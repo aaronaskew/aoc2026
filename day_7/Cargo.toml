@@ -8,3 +8,4 @@ aoc.workspace = true
 glam.workspace = true
 itertools.workspace = true
 nom.workspace = true
+image.workspace = true

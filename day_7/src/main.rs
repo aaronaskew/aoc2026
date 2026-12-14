@@ -1,7 +1,6 @@
-use std::collections::HashMap;
-
 use aoc::AOC;
 use glam::IVec2;
+use image::{ImageBuffer, Rgb};
 use nom::{
     IResult, Parser,
     branch::alt,
@@ -11,6 +10,7 @@ use nom::{
     multi::separated_list1,
     sequence::terminated,
 };
+use std::collections::{HashMap, HashSet};
 
 fn main() {
     let aoc = AOC::new("day_7");
@@ -92,19 +92,29 @@ fn parser(input: &str) -> IResult<&str, HashMap<String, ShovelInstruction>> {
     .parse(input)
 }
 
-fn get_coords(location: &str, instructions: &HashMap<String, ShovelInstruction>) -> IVec2 {
+fn get_coords(
+    location: &str,
+    instructions: &HashMap<String, ShovelInstruction>,
+    all_coords: &mut HashSet<IVec2>,
+) -> IVec2 {
     let shovel_instruction = instructions
         .get(location)
         .unwrap_or_else(|| panic!("location {} should exist", location));
 
     match shovel_instruction {
-        ShovelInstruction::At { coords } => *coords,
+        ShovelInstruction::At { coords } => {
+            all_coords.insert(*coords);
+            *coords
+        }
         ShovelInstruction::Between {
             location_a,
             location_b,
         } => {
-            let a = get_coords(location_a, instructions);
-            let b = get_coords(location_b, instructions);
+            let a = get_coords(location_a, instructions, all_coords);
+            let b = get_coords(location_b, instructions, all_coords);
+
+            all_coords.insert(a);
+            all_coords.insert(b);
 
             let x_diff = a.x.abs_diff(b.x) as i32;
             let y_diff = a.y.abs_diff(b.y) as i32;
@@ -112,10 +122,20 @@ fn get_coords(location: &str, instructions: &HashMap<String, ShovelInstruction>)
             let mid_x = a.x.min(b.x) + x_diff / 2;
             let mid_y = a.y.min(b.y) + y_diff / 2;
 
-            IVec2::new(mid_x, mid_y)
+            let mid = IVec2::new(mid_x, mid_y);
+
+            all_coords.insert(mid);
+
+            mid
         }
         ShovelInstruction::From { offset, location } => {
-            *offset + get_coords(location, instructions)
+            let original_pos = get_coords(location, instructions, all_coords);
+
+            let pos = *offset + original_pos;
+
+            all_coords.insert(pos);
+
+            pos
         }
     }
 }
@@ -123,10 +143,44 @@ fn get_coords(location: &str, instructions: &HashMap<String, ShovelInstruction>)
 fn solution_pt1(input: &str) -> String {
     let (_, instructions) = all_consuming(parser).parse(input).expect("should parse");
 
-    let shovel_coords = get_coords("SHOVEL", &instructions);
+    let shovel_coords = get_coords("SHOVEL", &instructions, &mut HashSet::new());
     format!("{},{}", shovel_coords.x, shovel_coords.y)
 }
 
-fn solution_pt2(_input: &str) -> String {
-    todo!()
+fn solution_pt2(input: &str) -> String {
+    let (_, instructions) = all_consuming(parser).parse(input).expect("should parse");
+
+    let mut all_coords = HashSet::new();
+
+    let barrel_coords = get_coords("X", &instructions, &mut all_coords);
+
+    // dbg!(&all_coords);
+    //
+    // let min_x = all_coords.iter().map(|p| p.x).min().unwrap();
+    // let max_x = all_coords.iter().map(|p| p.x).max().unwrap();
+    // let min_y = all_coords.iter().map(|p| p.y).min().unwrap();
+    // let max_y = all_coords.iter().map(|p| p.y).max().unwrap();
+    //
+    // dbg!(min_x, max_x, min_y, max_y);
+    //
+    // // let grid = vec![vec![' '; (max_x - min_x + 1) as usize]; (max_y - min_y + 1) as usize];
+    //
+    // let (w, h) = ((max_x - min_x + 1) as u32, (max_y - min_y + 1) as u32);
+    // let mut output = ImageBuffer::new(w, h);
+    //
+    // for (_x,y, pixel) in output.enumerate_pixels_mut() {
+    //     *pixel = Rgb([0u8, 0, 0]);
+    // }
+    //
+    // for v in all_coords {
+    //     output.put_pixel(
+    //         (v.x - min_x) as u32,
+    //         (v.y - min_y) as u32,
+    //         Rgb([255u8, 255, 255]),
+    //     );
+    // }
+    //
+    // output.save("output.png").unwrap();
+
+    format!("{},{}", barrel_coords.x, barrel_coords.y)
 }
