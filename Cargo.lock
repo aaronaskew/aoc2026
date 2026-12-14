@@ -149,6 +149,7 @@ name = "day_6"
 version = "0.1.0"
 dependencies = [
  "aoc",
+ "itertools",
  "nom",
 ]
 
